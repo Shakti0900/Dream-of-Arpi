@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream of Arpi</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f5ff;--lav:#d9c8f7;--mist:#ede5fd;--ink:#2e1a47;--act:#6d3fc4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Karla,sans-serif}
+h1,h2,h3,.logo{font-family:Marcellus,serif;font-weight:400;line-height:1.2}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--mist)}.logo{font-size:1.5rem}
+main{max-width:1100px;margin:auto;padding:28px 5vw;min-height:70vh}
+.hero{background:var(--lav);border-radius:50% 50% 16px 16px/45% 45% 16px 16px;text-align:center;padding:90px 20px 50px;margin-bottom:40px}.hero h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px}
+.ph{aspect-ratio:1;background:var(--mist);border-radius:50% 50% 12px 12px/40% 40% 12px 12px;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+button,.btn{display:inline-block;background:var(--act);color:#fff;border:0;border-radius:30px;padding:12px 26px;font:600 1rem Karla,sans-serif;cursor:pointer}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid var(--lav);border-radius:8px;font:inherit}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--lav)}.row select{width:70px}
+.big img{width:100%;max-height:75vh;object-fit:contain;background:var(--mist);border-radius:16px}.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.thumbs button{flex:0 0 68px;height:68px;padding:0;border-radius:8px;overflow:hidden}.thumbs img{width:100%;height:100%;object-fit:cover}s{opacity:.55}footer{background:var(--ink);color:var(--mist);padding:28px 5vw;text-align:center}
+</style></head><body>
+<header><a class="logo" href="#">Dream of Arpi</a><a class="btn" href="#cart">Cart (<span id="n">0</span>)</a></header>
+<main id="app"></main>
+<footer><a href="#policies">Contact, shipping, refunds and privacy</a><br>© Dream of Arpi</footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+let P=[],cart={};try{cart=JSON.parse(localStorage.cart||"{}")}catch{}
+const $=s=>document.querySelector(s),rs=v=>"₹"+v.toLocaleString("en-IN"),find=id=>P.find(p=>p.id===id);
+const save=()=>{try{localStorage.cart=JSON.stringify(cart)}catch{}$("#n").textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+const pic=p=>`<div class="ph"><img src="${p.image}" alt="${p.name}" onerror="this.remove()"></div>`;
+const price=p=>`<b>${rs(p.price)}</b> ${p.sample?"<small>(sample price)</small>":""} ${p.mrp>p.price?`<s>${rs(p.mrp)}</s>`:""}`;
+function add(id,go){cart[id]=Math.min((cart[id]||0)+1,20);save();if(go)location.hash="cart";else $("#add").textContent="Added to cart"}
+function qty(id,v){v?cart[id]=v:delete cart[id];save();view()}
+function view(){
+ const h=location.hash.slice(1),p=find(h),a=$("#app");
+ for(const id in cart)if(!find(id))delete cart[id];save();
+ if(p)a.innerHTML=`<div class="two"><div><div class="big"><img src="${p.image}" alt="${p.name}"></div><div class="thumbs">${p.images.map((s,i)=>`<button type="button" aria-label="Photo ${i+1}" onclick="$('.big img').src='${s}'"><img src="${s}" alt=""></button>`).join("")}</div></div><div><h1>${p.name}</h1><p>${price(p)}</p><p>${p.description}</p><button id="add" onclick="add('${p.id}')">Add to cart</button> <button onclick="add('${p.id}',1)">Buy now</button></div></div>`;
+ else if(h==="cart"){
+  const ids=Object.keys(cart);
+  if(!ids.length)return a.innerHTML='<h2>Your cart is empty</h2><a class="btn" href="#">See products</a>';
+  a.innerHTML=`<div class="two"><div><h2>Your cart</h2>${ids.map(id=>`<div class="row"><a href="#${id}">${find(id).name}</a><select aria-label="Quantity" onchange="qty('${id}',+this.value)">${[...Array(21).keys()].map(i=>`<option value="${i}" ${i===cart[id]?"selected":""}>${i||"Remove"}</option>`).join("")}</select><b>${rs(find(id).price*cart[id])}</b></div>`).join("")}<h3>Total ${rs(ids.reduce((s,id)=>s+find(id).price*cart[id],0))}</h3></div>
+  <form onsubmit="pay(event)"><h2>Delivery details</h2><input name="name" placeholder="Full name" required><input name="phone" placeholder="10-digit phone" pattern="[0-9]{10}" required><input name="email" type="email" placeholder="Email"><textarea name="address" placeholder="Full address with city and state" maxlength="250" required></textarea><input name="pin" placeholder="PIN code" pattern="[0-9]{6}" required><button>Pay now</button><p id="msg" role="alert"></p></form></div>`;
+ }
+ else if(h==="thanks")a.innerHTML='<h1>Thank you, your payment was received</h1><a class="btn" href="#">Continue shopping</a>';
+ else if(h==="policies")a.innerHTML='<h2>Contact</h2><p>shaktisikder@gmail.com</p><h2>Shipping</h2><p>[Your delivery time and charges]</p><h2>Refunds and cancellation</h2><p>[Your return and refund rules]</p><h2>Privacy</h2><p>We use your name, contact details and address to deliver your order. Payments are handled by Razorpay.</p><h2>Terms</h2><p>[Your terms of sale]</p>';
+ else a.innerHTML=`<section class="hero"><h1>Dream of Arpi</h1><p>Dream catchers and pearl hangings for your home and festivals.</p><a class="btn" onclick="$('#shop').scrollIntoView({behavior:'smooth'})" href="javascript:void 0">Shop now</a></section><h2 id="shop">Our products</h2><div class="grid">${P.map(p=>`<a href="#${p.id}">${pic(p)}<h3>${p.name}</h3>${price(p)}</a>`).join("")}</div>`;
+}
+async function pay(e){
+ e.preventDefault();const f=e.target,b=f.querySelector("button"),m=$("#msg"),c=Object.fromEntries(new FormData(f));b.disabled=true;m.textContent="";
+ const post=(u,d)=>fetch(u,{method:"POST",body:JSON.stringify(d)}).then(r=>r.json());
+ try{
+  const o=await post("/api/order",{customer:c,items:Object.entries(cart).map(([id,qty])=>({id,qty}))});
+  if(o.error)throw Error(o.error);
+  new Razorpay({key:o.key,order_id:o.id,amount:o.amount,currency:"INR",name:"Dream of Arpi",theme:{color:"#6d3fc4"},prefill:{name:c.name,contact:c.phone,email:c.email},
+   modal:{ondismiss:()=>b.disabled=false},
+   handler:async r=>{const v=await post("/api/verify",r);if(v.ok){cart={};save();location.hash="thanks"}else m.textContent="We could not confirm the payment. Contact us before paying again."}}).open();
+ }catch(err){m.textContent=err.message;b.disabled=false}
+}
+onhashchange=()=>{view();scrollTo(0,0)};
+fetch("products.json").then(r=>r.json()).then(d=>{P=d;view()});
+</script></body></html>

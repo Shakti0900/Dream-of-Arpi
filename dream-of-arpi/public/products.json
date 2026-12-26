@@ -1,0 +1,77 @@
+[
+ {
+  "id": "white-lotus",
+  "name": "White lotus pearl hanging",
+  "price": 499,
+  "category": "Pooja and festive decor",
+  "description": "White lotus flowers with pink edges on pearl strings with two golden lotus charms.",
+  "image": "images/white-lotus-1.jpg",
+  "images": [
+   "images/white-lotus-1.jpg",
+   "images/white-lotus-2.jpg",
+   "images/white-lotus-3.jpg"
+  ],
+  "sample": true
+ },
+ {
+  "id": "magenta-bud",
+  "name": "Magenta bud pearl hanging",
+  "price": 449,
+  "category": "Pooja and festive decor",
+  "description": "Magenta lotus buds on pearl strings with a golden bead.",
+  "image": "images/magenta-bud-1.jpg",
+  "images": [
+   "images/magenta-bud-1.jpg",
+   "images/magenta-bud-2.jpg",
+   "images/magenta-bud-3.jpg"
+  ],
+  "sample": true
+ },
+ {
+  "id": "golden-lotus",
+  "name": "Golden lotus magenta bud hanging",
+  "price": 499,
+  "category": "Pooja and festive decor",
+  "description": "Pearl strings with golden lotus charms and magenta buds, for doors, mandirs and walls.",
+  "image": "images/golden-lotus-1.jpg",
+  "images": [
+   "images/golden-lotus-1.jpg",
+   "images/golden-lotus-2.jpg",
+   "images/golden-lotus-3.jpg",
+   "images/golden-lotus-4.jpg"
+  ],
+  "sample": true
+ },
+ {
+  "id": "green-dreamcatcher",
+  "name": "Green tassel dream catcher",
+  "price": 799,
+  "category": "Dream catchers",
+  "description": "Woven ring with layered ivory and green tassels. Diameter 8 inch (20.3 cm), length 24 inch (61 cm).",
+  "image": "images/green-dreamcatcher-1.jpg",
+  "images": [
+   "images/green-dreamcatcher-1.jpg",
+   "images/green-dreamcatcher-2.jpg",
+   "images/green-dreamcatcher-3.jpg",
+   "images/green-dreamcatcher-4.jpg",
+   "images/green-dreamcatcher-5.jpg",
+   "images/green-dreamcatcher-6.jpg"
+  ],
+  "sample": true
+ },
+ {
+  "id": "white-dreamcatcher",
+  "name": "White feather dream catcher",
+  "price": 699,
+  "category": "Dream catchers",
+  "description": "Diamond-shaped woven frame with pearls and white feathers. Diameter 8 inch, total length 22 inch.",
+  "image": "images/white-dreamcatcher-1.jpg",
+  "images": [
+   "images/white-dreamcatcher-1.jpg",
+   "images/white-dreamcatcher-2.jpg",
+   "images/white-dreamcatcher-3.jpg",
+   "images/white-dreamcatcher-4.jpg"
+  ],
+  "sample": true
+ }
+]
